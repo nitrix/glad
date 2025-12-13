@@ -30,9 +30,11 @@ add_subdirectory(lib/glad)
 target_link_libraries(foo PRIVATE glad)
 ```
 
-If you're using it in a dynamic library on Windows, you might also want:
+If you're using it inside a dynamic library on Windows, you might also want the following to re-export the symbols:
 ```
 target_compile_options(glad PRIVATE -fPIC)
+target_compile_definitions(glad PRIVATE GLAD_API_CALL_EXPORT)
+target_compile_definitions(glad INTERFACE GLAD_API_CALL_EXPORT GLAD_API_CALL_EXPORT_BUILD)
 ```
 
 ## Maintenance
