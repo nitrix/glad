@@ -30,11 +30,16 @@ add_subdirectory(lib/glad)
 target_link_libraries(foo PRIVATE glad)
 ```
 
-If you're using it inside a dynamic library on Windows, you might also want the following to re-export the symbols:
-```
+While the library can be used both statically or shared, if you're using it inside your own dynamic library on Windows,
+you'll want to build it with its symbols exported:
+```cmake
 target_compile_options(glad PRIVATE -fPIC)
-target_compile_definitions(glad PRIVATE GLAD_API_CALL_EXPORT)
-target_compile_definitions(glad INTERFACE GLAD_API_CALL_EXPORT GLAD_API_CALL_EXPORT_BUILD)
+```
+
+And maybe even re-exporting the symbols to the users of your dynamic library:
+```cmake
+target_compile_definitions(foo PRIVATE GLAD_API_CALL_EXPORT GLAD_API_CALL_EXPORT_BUILD)
+target_compile_definitions(foo INTERFACE GLAD_API_CALL_EXPORT)
 ```
 
 ## Maintenance
