@@ -4,7 +4,7 @@ Glad generated bindings for OpenGL with CMake support.
 
 | Component | Version |
 |-----------|---------|
-| Glad      | 0.1.36  |
+| Glad      | 0.2.8   |
 | OpenGL    | <= 4.6  |
 | OpenGL ES | <= 3.2  |
 | CMake     | >= 3.16 |
@@ -26,8 +26,13 @@ git submodule add https://github.com/nitrix/glad lib/glad
 
 Add to your CMakeLists.txt:
 ```cmake
-ADD_SUBDIRECTORY(lib/glad)
-TARGET_LINK_LIBRARIES(foo PRIVATE glad)
+add_subdirectory(lib/glad)
+target_link_libraries(foo PRIVATE glad)
+```
+
+If you're using it in a dynamic library on Windows, you might also want:
+```
+target_compile_options(glad PRIVATE -fPIC)
 ```
 
 ## Maintenance
